@@ -1,0 +1,34 @@
+graph KONSEPTUAL {
+  graph [layout=neato, overlap=false, splines=true, fontname="Helvetica", pad=0.4, sep="+18", bgcolor="white"];
+  node  [fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#475569", penwidth=1.3];
+
+  // entitas
+  node [shape=box, style="filled,rounded", fillcolor="#dbeafe", color="#1e3a5f", penwidth=1.5, width=1.5, height=0.7];
+  PELANGGAN  [pos="0,0!"];
+  CABANG     [pos="0,-3!"];
+  MEJA       [pos="3.2,-3!"];
+  SLOT_WAKTU [pos="6.4,-3!"];
+  RESERVASI  [pos="3.2,0!",  fillcolor="#fed7aa", color="#b45309"];
+  KATEGORI   [pos="0,3.2!"];
+  MENU       [pos="3.2,3.2!"];
+  PEMBAYARAN [pos="6.4,0!",  fillcolor="#fed7aa", color="#b45309"];
+
+  // relasi
+  node [shape=diamond, style=filled, fillcolor="#f1f5f9", color="#64748b", penwidth=1.2, width=1.2, height=0.8, fontsize=10];
+  melakukan  [label="melakukan",  pos="1.6,0!"];
+  menempati  [label="menempati",  pos="3.2,-1.5!"];
+  pada_slot  [label="pada",       pos="4.8,-1.5!"];
+  memiliki   [label="memiliki",   pos="1.6,-3!"];
+  memesan    [label="memesan\n(pre-order)", pos="3.2,1.6!"];
+  mengelompok[label="mengelompokkan", pos="1.6,3.2!"];
+  dibayar    [label="dibayar",    pos="4.8,0!"];
+
+  PELANGGAN -- melakukan  [label="1"];     melakukan -- RESERVASI   [label="N"];
+  RESERVASI -- menempati  [label="N"];     menempati -- MEJA        [label="1"];
+  RESERVASI -- pada_slot  [label="N"];     pada_slot -- SLOT_WAKTU  [label="1"];
+  CABANG    -- memiliki   [label="1"];     memiliki  -- MEJA        [label="N"];
+  RESERVASI -- memesan    [label="M"];     memesan   -- MENU        [label="N"];
+  KATEGORI  -- mengelompok[label="1"];     mengelompok -- MENU      [label="N"];
+  RESERVASI -- dibayar    [label="1"];     dibayar   -- PEMBAYARAN  [label="N"];
+}

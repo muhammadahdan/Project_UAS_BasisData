@@ -1,0 +1,1580 @@
+=== Membersihkan objek lama (jika ada) ===
+
+View V_RESERVATION_DETAIL dropped.
+
+
+View V_ACTIVE_RESERVATION dropped.
+
+
+View V_BRANCH_REVENUE dropped.
+
+
+View V_CUSTOMER_BASIC dropped.
+
+
+Procedure SP_MAKE_RESERVATION dropped.
+
+
+Procedure SP_CANCEL_RESERVATION dropped.
+
+
+Procedure SP_DAILY_REPORT dropped.
+
+
+Procedure SP_MARK_NO_SHOW dropped.
+
+
+Procedure SP_TEST_LOG dropped.
+
+
+Function FN_PREORDER_TOTAL dropped.
+
+
+Function FN_TABLE_AVAILABLE dropped.
+
+
+Table TEST_RESULT dropped.
+
+
+Table RES_PERF dropped.
+
+
+Table AUDIT_LOG dropped.
+
+
+Table PAYMENT dropped.
+
+
+Table RESERVATION_ITEM dropped.
+
+
+Table RESERVATION dropped.
+
+
+Table MENU_ITEM dropped.
+
+
+Table MENU_CATEGORY dropped.
+
+
+Table TIME_SLOT dropped.
+
+
+Table DINING_TABLE dropped.
+
+
+Table BRANCH dropped.
+
+
+Table CUSTOMER dropped.
+
+=== Selesai: skema bersih ===
+=== Membuat tabel referensi ===
+
+Table CUSTOMER created.
+
+
+Table BRANCH created.
+
+
+Table DINING_TABLE created.
+
+
+Table TIME_SLOT created.
+
+
+Table MENU_CATEGORY created.
+
+
+Table MENU_ITEM created.
+
+=== Membuat tabel transaksi ===
+
+Table RESERVATION created.
+
+
+INDEX UX_RES_ACTIVE_SLOT created.
+
+
+Table RESERVATION_ITEM created.
+
+
+Table PAYMENT created.
+
+
+Table AUDIT_LOG created.
+
+=== Membuat index pendukung FK dan pencarian ===
+
+Index IX_TABLE_BRANCH created.
+
+
+Index IX_MENU_CATEGORY created.
+
+
+Index IX_RES_CUSTOMER created.
+
+
+Index IX_RES_TABLE created.
+
+
+Index IX_RES_SLOT created.
+
+
+Index IX_RES_DATE created.
+
+
+Index IX_RI_MENU created.
+
+
+Index IX_PAY_RES created.
+
+=== Verifikasi: daftar tabel dan constraint ===
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+AUDIT_LOG
+BRANCH
+CUSTOMER
+DINING_TABLE
+MENU_CATEGORY
+MENU_ITEM
+PAYMENT
+RESERVATION
+RESERVATION_ITEM
+TIME_SLOT
+
+10 rows selected. 
+
+
+C     JUMLAH
+- ----------
+C         75
+P         10
+R          8
+U          7
+
+4 rows selected. 
+
+=== Seed: BRANCH ===
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+=== Seed: TIME_SLOT ===
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+=== Seed: DINING_TABLE ===
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+=== Seed: CUSTOMER ===
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+=== Seed: MENU_CATEGORY ===
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+=== Seed: MENU_ITEM ===
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+=== Seed: RESERVATION ===
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+=== Seed: RESERVATION_ITEM ===
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+=== Seed: PAYMENT ===
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+Commit complete.
+
+=== Verifikasi jumlah baris seed ===
+
+TABEL                JUMLAH
+---------------- ----------
+BRANCH                   3
+TIME_SLOT                5
+DINING_TABLE            15
+CUSTOMER                12
+MENU_CATEGORY            5
+MENU_ITEM               20
+RESERVATION             34
+RESERVATION_ITEM         65
+PAYMENT                 22
+
+9 rows selected. 
+
+=== [INSERT] pelanggan baru + reservasi + pre-order + deposit ===
+
+JML_CUSTOMER_SEBELUM
+--------------------
+                  12
+
+1 row selected. 
+
+
+JML_RESERVASI_SEBELUM
+---------------------
+                   34
+
+1 row selected. 
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+JML_CUSTOMER_SESUDAH
+--------------------
+                  13
+
+1 row selected. 
+
+
+JML_RESERVASI_SESUDAH
+---------------------
+                   35
+
+1 row selected. 
+
+=== [UPDATE] konfirmasi reservasi, naik tier loyalitas, naikkan harga kategori Minuman 5% ===
+
+RESERVATION_ID STATUS    
+-------------- ----------
+          1000 PENDING  
+
+1 row selected. 
+
+
+1 row updated.
+
+
+RESERVATION_ID STATUS    
+-------------- ----------
+          1000 CONFIRMED
+
+1 row selected. 
+
+
+LOYALTY_TI        JML
+---------- ----------
+GOLD               1
+REGULAR            9
+SILVER             3
+
+3 rows selected. 
+
+
+0 rows updated.
+
+
+LOYALTY_TI        JML
+---------- ----------
+GOLD               1
+REGULAR            9
+SILVER             3
+
+3 rows selected. 
+
+
+ITEM_NAME                                                                             PRICE
+-------------------------------------------------------------------------------- ----------
+Es Teh Manis                                                                         12000
+Es Jeruk Segar                                                                       18000
+Kopi Susu Aren                                                                       25000
+Jus Alpukat                                                                          24000
+Wedang Jahe                                                                          15000
+
+5 rows selected. 
+
+
+5 rows updated.
+
+
+ITEM_NAME                                                                             PRICE
+-------------------------------------------------------------------------------- ----------
+Es Teh Manis                                                                         12600
+Es Jeruk Segar                                                                       18900
+Kopi Susu Aren                                                                       26300
+Jus Alpukat                                                                          25200
+Wedang Jahe                                                                          15800
+
+5 rows selected. 
+
+=== [DELETE] hapus item pre-order, lalu reservasi demo (anak dulu, baru induk) ===
+
+1 row deleted.
+
+
+1 row deleted.
+
+
+1 row deleted.
+
+
+1 row deleted.
+
+
+JML_RESERVASI_SETELAH_DELETE
+----------------------------
+                          34
+
+1 row selected. 
+
+=== ROLLBACK seluruh perubahan demo -> seed kembali kanonik ===
+
+Rollback complete.
+
+
+JML_CUSTOMER_AKHIR
+------------------
+                12
+
+1 row selected. 
+
+
+JML_RESERVASI_AKHIR
+-------------------
+                 34
+
+1 row selected. 
+
+=== BQ1: Berapa reservasi per cabang dan berapa yang selesai? (JOIN 3 tabel + GROUP BY) ===
+
+BRANCH_NAME            TOTAL_RESERVASI    SELESAI
+---------------------- --------------- ----------
+MejaKita Kemang                    14          6
+MejaKita Dago                      11          4
+MejaKita BSD                        9          3
+
+3 rows selected. 
+
+=== BQ2: Slot waktu apa yang paling diminati? (JOIN + GROUP BY, tanpa reservasi batal/no-show) ===
+
+SLOT_LABEL       JML_RESERVASI
+---------------- -------------
+Makan Malam 2              16
+Makan Malam 3               4
+Makan Malam 1               4
+Makan Siang 1               3
+Makan Siang 2               2
+
+5 rows selected. 
+
+=== BQ3: Pelanggan setia: siapa yang punya minimal 3 reservasi? (GROUP BY + HAVING) ===
+
+FULL_NAME              LOYALTY_TI JML_RESERVASI
+---------------------- ---------- -------------
+Dewi Lestari          GOLD                  8
+Maya Kusuma           SILVER                7
+Siti Rahma            SILVER                5
+Agus Setiawan         REGULAR               3
+Budi Santoso          REGULAR               3
+Putri Anggraini       SILVER                3
+
+6 rows selected. 
+
+=== BQ4: Meja kapasitas >= 4 di cabang Kemang yang masih kosong 20 Des 2026 slot Makan Malam 2? (subquery NOT EXISTS) ===
+
+  TABLE_ID TABLE_NO     CAPACITY AREA      
+---------- ---------- ---------- ----------
+         3 T03                4 INDOOR   
+         4 T04                6 OUTDOOR  
+         5 T05                8 VIP      
+
+3 rows selected. 
+
+=== BQ5: Pendapatan terbayar (PAID) per cabang per bulan (JOIN 4 tabel + SUM + TO_CHAR) ===
+
+BRANCH_NAME            BULAN   PENDAPATAN
+---------------------- ------- ----------
+MejaKita BSD          2026-11     516000
+MejaKita BSD          2026-12     698000
+MejaKita BSD          2027-01      42000
+MejaKita Dago         2026-11    1778000
+MejaKita Dago         2026-12     595000
+MejaKita Dago         2027-01      60000
+MejaKita Kemang       2026-11    1310000
+MejaKita Kemang       2026-12     330000
+MejaKita Kemang       2027-01      78000
+
+9 rows selected. 
+
+=== BQ6: Lima menu pre-order terlaris berdasarkan jumlah porsi (JOIN + SUM + FETCH FIRST) ===
+
+ITEM_NAME                    CATEGORY_NAME                                      TOTAL_PORSI NILAI_PENJUALAN
+---------------------------- -------------------------------------------------- ----------- ---------------
+Lumpia Semarang             Appetizer                                                  13          364000
+Es Teh Manis                Minuman                                                    13          156000
+Ayam Bakar Taliwang         Makanan Utama                                              10          580000
+Ikan Bakar Jimbaran         Makanan Utama                                               9          675000
+Sup Asparagus Kepiting      Appetizer                                                   9          342000
+
+5 rows selected. 
+
+=== BQ7: Meja yang belum pernah dipesan sama sekali (LEFT JOIN anti-join) ===
+
+  TABLE_ID BRANCH_NAME            TABLE_NO     CAPACITY
+---------- ---------------------- ---------- ----------
+         4 MejaKita Kemang       T04                6
+         6 MejaKita Dago         T01                2
+        13 MejaKita BSD          T03                4
+
+3 rows selected. 
+
+=== BQ8: Tingkat pembatalan + no-show per cabang dalam persen (agregasi kondisional) ===
+
+BRANCH_NAME                 TOTAL      GAGAL PERSEN_GAGAL
+---------------------- ---------- ---------- ------------
+MejaKita Dago                 11          2         18.2
+MejaKita Kemang               14          2         14.3
+MejaKita BSD                   9          1         11.1
+
+3 rows selected. 
+
+=== BQ9: Pelanggan dengan total pembayaran di atas rata-rata pelanggan (subquery bersarang pada HAVING) ===
+
+FULL_NAME              TOTAL_BAYAR
+---------------------- -----------
+Maya Kusuma               1587000
+Putri Anggraini           1051000
+Hendra Wijaya              680000
+
+3 rows selected. 
+
+##################### BAGIAN A - TRANSAKSI #####################
+=== A1. ROLLBACK penuh: pemesanan dibatalkan sebelum konfirmasi ===
+
+RESERVASI_AWAL
+--------------
+            34
+
+1 row selected. 
+
+
+1 row inserted.
+
+
+RESERVASI_SETELAH_INSERT
+------------------------
+                      35
+
+1 row selected. 
+
+
+Rollback complete.
+
+
+RESERVASI_SETELAH_ROLLBACK
+--------------------------
+                        34
+
+1 row selected. 
+
+=== A2. SAVEPOINT: dua reservasi dalam satu transaksi, yang kedua dibatalkan sebagian ===
+
+1 row inserted.
+
+
+Savepoint created.
+
+
+1 row inserted.
+
+
+SPECIAL_REQUEST                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TRX-A2-kedua
+TRX-A2-pertama
+
+2 rows selected. 
+
+
+Rollback complete.
+
+
+SPECIAL_REQUEST                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TRX-A2-pertama
+
+1 row selected. 
+
+=== A3. COMMIT: menyimpan reservasi pertama secara permanen ===
+
+Commit complete.
+
+
+Rollback complete.
+
+
+SPECIAL_REQUEST                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TRX-A2-pertama
+
+1 row selected. 
+
+=== A4. Pemulihan data uji: bersihkan baris demo agar seed kanonik ===
+
+1 row deleted.
+
+
+Commit complete.
+
+
+RESERVASI_AKHIR
+---------------
+             34
+
+1 row selected. 
+
+=== A5. Transaksi atomik pembayaran: UPDATE status + INSERT payment harus sukses bersama ===
+
+Savepoint created.
+
+
+1 row updated.
+
+
+1 row inserted.
+
+
+RESERVATION_ID STATUS         AMOUNT PAYMENT_ST
+-------------- ---------- ---------- ----------
+            20 CONFIRMED     100000 PAID     
+
+1 row selected. 
+
+
+Rollback complete.
+
+
+RESERVATION_ID STATUS    
+-------------- ----------
+            20 PENDING  
+
+1 row selected. 
+
+
+Rollback complete.
+
+##################### BAGIAN B - VIEW #####################
+=== B1. SIMPLE VIEW updatable (pelanggan tanpa kolom kontak sensitif) ===
+
+View V_CUSTOMER_BASIC created.
+
+
+CUSTOMER_ID FULL_NAME              LOYALTY_TI
+----------- ---------------------- ----------
+          1 Andi Pratama          REGULAR  
+
+1 row selected. 
+
+
+1 row updated.
+
+
+CUSTOMER_ID FULL_NAME              LOYALTY_TI
+----------- ---------------------- ----------
+          1 Andi Pratama          GOLD     
+
+1 row selected. 
+
+
+LOYALTY_TI
+----------
+GOLD
+
+1 row selected. 
+
+
+Rollback complete.
+
+=== B2. SIMPLE VIEW + WITH CHECK OPTION (hanya reservasi aktif) ===
+
+View V_ACTIVE_RESERVATION created.
+
+-- Positif: PENDING -> CONFIRMED lewat VIEW tetap memenuhi filter
+
+1 row updated.
+
+
+RESERVATION_ID STATUS    
+-------------- ----------
+            20 CONFIRMED
+
+1 row selected. 
+
+
+Rollback complete.
+
+-- Negatif: mengubah menjadi COMPLETED keluar dari filter VIEW -> ORA-01402
+
+Error starting at line : 79 File @ C:\Basis Data\uas_resto\sql\05_transaction_view.sql
+In command -
+UPDATE v_active_reservation SET status = 'COMPLETED' WHERE reservation_id = 20
+Error at Command Line : 79 Column : 8 File @ C:\Basis Data\uas_resto\sql\05_transaction_view.sql
+Error report -
+SQL Error: ORA-01402: view WITH CHECK OPTION where-clause violation
+Help: https://docs.oracle.com/error-help/db/ora-01402/
+
+Rollback complete.
+
+=== B3. JOIN VIEW (detail reservasi lengkap, read only) ===
+
+View V_RESERVATION_DETAIL created.
+
+
+RESERVATION_ID RESERVATI SLOT_LABEL       STATUS     PARTY_SIZE CUSTOMER_NAME                                                                                        BRANCH_NAME            TABLE_NO
+-------------- --------- ---------------- ---------- ---------- ---------------------------------------------------------------------------------------------------- ---------------------- ----------
+  CAPACITY AREA      
+---------- ----------
+            20 10-DEC-26 Makan Malam 2   PENDING            4 Agus Setiawan                                                                                       MejaKita Dago         T04       
+         6 OUTDOOR  
+
+
+1 row selected. 
+
+-- Negatif: DML pada VIEW WITH READ ONLY -> ORA-42399
+
+Error starting at line : 95 File @ C:\Basis Data\uas_resto\sql\05_transaction_view.sql
+In command -
+UPDATE v_reservation_detail SET status = 'CANCELLED' WHERE reservation_id = 20
+Error at Command Line : 95 Column : 33 File @ C:\Basis Data\uas_resto\sql\05_transaction_view.sql
+Error report -
+SQL Error: ORA-42399: cannot perform a DML operation on a read-only view
+Help: https://docs.oracle.com/error-help/db/ora-42399/
+=== B4. AGGREGATE VIEW (pendapatan per cabang, read only) ===
+
+View V_BRANCH_REVENUE created.
+
+
+ BRANCH_ID BRANCH_NAME            JML_RESERVASI_BERBAYAR TOTAL_PENDAPATAN
+---------- ---------------------- ---------------------- ----------------
+         2 MejaKita Dago                              7          2433000
+         1 MejaKita Kemang                            8          1718000
+         3 MejaKita BSD                               6          1256000
+
+3 rows selected. 
+
+-- Negatif: INSERT ke VIEW agregat -> ORA-01799
+
+Error starting at line : 112 File @ C:\Basis Data\uas_resto\sql\05_transaction_view.sql
+In command -
+INSERT INTO v_branch_revenue (branch_id, branch_name) VALUES (99, 'X')
+Error at Command Line : 112 Column : 31 File @ C:\Basis Data\uas_resto\sql\05_transaction_view.sql
+Error report -
+SQL Error: ORA-01779: cannot modify a column which maps to a non key-preserved table
+Help: https://docs.oracle.com/error-help/db/ora-01779/
+=== B5. Metadata VIEW dan DROP VIEW ===
+
+VIEW_NAME                                                                                                                        R
+-------------------------------------------------------------------------------------------------------------------------------- -
+V_ACTIVE_RESERVATION                                                                                                            N
+V_BRANCH_REVENUE                                                                                                                Y
+V_CUSTOMER_BASIC                                                                                                                N
+V_RESERVATION_DETAIL                                                                                                            Y
+
+4 rows selected. 
+
+
+COLUMN_NAME                                                                                                                      UPD INS DEL
+-------------------------------------------------------------------------------------------------------------------------------- --- --- ---
+CUSTOMER_ID                                                                                                                     YES YES YES
+PARTY_SIZE                                                                                                                      YES YES YES
+RESERVATION_DATE                                                                                                                YES YES YES
+RESERVATION_ID                                                                                                                  YES YES YES
+SLOT_ID                                                                                                                         YES YES YES
+STATUS                                                                                                                          YES YES YES
+TABLE_ID                                                                                                                        YES YES YES
+
+7 rows selected. 
+
+
+View V_CUSTOMER_BASIC dropped.
+
+
+V_CUSTOMER_BASIC_MASIH_ADA
+--------------------------
+                         0
+
+1 row selected. 
+
+
+View V_CUSTOMER_BASIC created.
+
+=== Menyiapkan tabel beban RES_PERF (100.000 baris) ===
+
+Table RES_PERF created.
+
+BEGIN
+*
+ERROR at line 1:
+ORA-01013: User requested cancel of current operation.
+ORA-01013: User requested cancel of current operation.
+ORA-06512: at "SYS.DBMS_SQLTUNE_INTERNAL", line 184
+ORA-06512: at "SYS.DBMS_SQLTUNE_INTERNAL", line 14871
+ORA-06512: at "SYS.DBMS_STATS_INTERNAL", line 13039
+ORA-06512: at "SYS.DBMS_STATS_INTERNAL", line 13296
+ORA-06512: at "SYS.DBMS_STATS", line 38248
+ORA-06512: at "SYS.DBMS_STATS", line 40913
+ORA-06512: at "SYS.DBMS_STATS", line 43161
+ORA-06512: at "SYS.DBMS_STATS", line 44270
+ORA-06512: at "SYS.DBMS_STATS", line 44823
+ORA-06512: at "SYS.DBMS_STATS", line 45282
+ORA-06512: at line 2
+Help: https://docs.oracle.com/error-help/db/ora-01013/
+
+=== TRIGGER 1: validasi reservasi (kapasitas, meja aktif, tanggal) ===
+
+Trigger TRG_RES_VALIDATE compiled
+
+=== TRIGGER 2: alur status (status akhir tidak boleh diubah) ===
+
+Trigger TRG_RES_STATUS_FLOW compiled
+
+=== TRIGGER 3: audit perubahan status reservasi ===
+
+Trigger TRG_RES_AUDIT compiled
+
+=== TRIGGER 4: snapshot harga menu + cek ketersediaan saat pre-order ===
+
+Trigger TRG_ITEM_PRICE compiled
+
+=== FUNCTION: total pre-order sebuah reservasi ===
+
+Function FN_PREORDER_TOTAL compiled
+
+=== FUNCTION: apakah meja tersedia pada tanggal + slot? (1 = ya, 0 = tidak) ===
+
+Function FN_TABLE_AVAILABLE compiled
+
+=== PROCEDURE: buat reservasi dengan exception handling ===
+
+Procedure SP_MAKE_RESERVATION compiled
+
+=== PROCEDURE: batalkan reservasi + tandai deposit REFUNDED ===
+
+Procedure SP_CANCEL_RESERVATION compiled
+
+=== PROCEDURE + CURSOR eksplisit berparameter: laporan harian ===
+
+Procedure SP_DAILY_REPORT compiled
+
+=== PROCEDURE + CURSOR FOR UPDATE: tandai NO_SHOW untuk reservasi lampau yang masih aktif ===
+
+Procedure SP_MARK_NO_SHOW compiled
+
+=== Cek kompilasi: harus tidak ada error ===
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS 
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------
+FN_PREORDER_TOTAL                                                                                                               FUNCTION               VALID 
+FN_TABLE_AVAILABLE                                                                                                              FUNCTION               VALID 
+SP_CANCEL_RESERVATION                                                                                                           PROCEDURE              VALID 
+SP_DAILY_REPORT                                                                                                                 PROCEDURE              VALID 
+SP_MAKE_RESERVATION                                                                                                             PROCEDURE              VALID 
+SP_MARK_NO_SHOW                                                                                                                 PROCEDURE              VALID 
+TRG_ITEM_PRICE                                                                                                                  TRIGGER                VALID 
+TRG_RES_AUDIT                                                                                                                   TRIGGER                VALID 
+TRG_RES_STATUS_FLOW                                                                                                             TRIGGER                VALID 
+TRG_RES_VALIDATE                                                                                                                TRIGGER                VALID 
+
+10 rows selected. 
+
+
+0 rows selected. 
+
+=== DEMO valid & tidak valid (transaksi di-ROLLBACK agar seed kanonik) ===
+--- [VALID] sp_make_reservation
+Reservasi dibuat, id = 1004
+--- [TIDAK VALID] meja sama, tanggal+slot sama
+Ditolak: ORA-20010: Meja sudah dipesan pada tanggal dan slot tersebut
+--- [TIDAK VALID] tamu melebihi kapasitas (meja 1 kapasitas 2, tamu 5)
+Ditolak: ORA-20001: Jumlah tamu 5 melebihi kapasitas meja (2)
+ORA-06512: at "RESTAURANT_RESERVATION.TRG_RES_VALIDATE", line 9
+ORA-04088: error during execution of trigger 'RESTAURANT_RESERVATION.TRG_RES_VALIDATE'
+--- [TIDAK VALID] pelanggan tidak ada
+Ditolak: ORA-20011: Pelanggan, meja, atau slot tidak ditemukan
+--- fn_preorder_total(reservasi 1) = 320000
+--- fn_table_available(meja 4, slot 4, +6 bulan) = 0
+--- setelah dibatalkan, tersedia lagi = 1
+
+
+PL/SQL procedure successfully completed.
+
+LAPORAN RESERVASI 27-11-2026
+MejaKita BSD      T04  Makan Malam 2   Budi Santoso          4  COMPLETED
+MejaKita Dago     T05  Makan Malam 2   Putri Anggraini       7  COMPLETED
+Total: 2 reservasi
+
+
+PL/SQL procedure successfully completed.
+
+=== 1. Membuat ROLE berbasis tugas (prinsip least privilege) ===
+DILEWATI: DROP ROLE IF EXISTS role_resto_admin  -> ORA-01924: Role "ROLE_RESTO_ADMIN" not granted or does not exist.
+DILEWATI: DROP ROLE IF EXISTS role_resto_kasir  -> ORA-01924: Role "ROLE_RESTO_KASIR" not granted or does not exist.
+DILEWATI: DROP ROLE IF EXISTS role_resto_viewer  -> ORA-01924: Role "ROLE_RESTO_VIEWER" not granted or does not exist.
+DILEWATI: CREATE ROLE role_resto_admin  -> ORA-01031: insufficient privileges
+DILEWATI: CREATE ROLE role_resto_kasir  -> ORA-01031: insufficient privileges
+DILEWATI: CREATE ROLE role_resto_viewer  -> ORA-01031: insufficient privileges
+
+
+PL/SQL procedure successfully completed.
+
+=== 2. GRANT objek: admin penuh, kasir terbatas, viewer hanya VIEW ===
+DILEWATI: GRANT SELECT, INSERT, UPDATE, DELETE ON RESTAURANT_RESERVATION.BRANCH TO role_resto_admin  -> ORA-01917: user or role 'ROLE_RESTO_ADMIN' does not exist
+DILEWATI: GRANT SELECT, INSERT, UPDATE, DELETE ON RESTAURANT_RESERVATION.CUSTOMER TO role_resto_admin  -> ORA-01917: user or role 'ROLE_RESTO_ADMIN' does not exist
+DILEWATI: GRANT SELECT, INSERT, UPDATE, DELETE ON RESTAURANT_RESERVATION.DINING_TABLE TO role_resto_admin  -> ORA-01917: user or role 'ROLE_RESTO_ADMIN' does not exist
+DILEWATI: GRANT SELECT, INSERT, UPDATE, DELETE ON RESTAURANT_RESERVATION.MENU_CATEGORY TO role_resto_admin  -> ORA-01917: user or role 'ROLE_RESTO_ADMIN' does not exist
+DILEWATI: GRANT SELECT, INSERT, UPDATE, DELETE ON RESTAURANT_RESERVATION.MENU_ITEM TO role_resto_admin  -> ORA-01917: user or role 'ROLE_RESTO_ADMIN' does not exist
+DILEWATI: GRANT SELECT, INSERT, UPDATE, DELETE ON RESTAURANT_RESERVATION.PAYMENT TO role_resto_admin  -> ORA-01917: user or role 'ROLE_RESTO_ADMIN' does not exist
+DILEWATI: GRANT SELECT, INSERT, UPDATE, DELETE ON RESTAURANT_RESERVATION.RESERVATION TO role_resto_admin  -> ORA-01917: user or role 'ROLE_RESTO_ADMIN' does not exist
+DILEWATI: GRANT SELECT, INSERT, UPDATE, DELETE ON RESTAURANT_RESERVATION.RESERVATION_ITEM TO role_resto_admin  -> ORA-01917: user or role 'ROLE_RESTO_ADMIN' does not exist
+DILEWATI: GRANT SELECT, INSERT, UPDATE, DELETE ON RESTAURANT_RESERVATION.TIME_SLOT TO role_resto_admin  -> ORA-01917: user or role 'ROLE_RESTO_ADMIN' does not exist
+DILEWATI: GRANT SELECT ON RESTAURANT_RESERVATION.customer         TO role_resto_kasir  -> ORA-01917: user or role 'ROLE_RESTO_KASIR' does not exist
+DILEWATI: GRANT SELECT ON RESTAURANT_RESERVATION.dining_table     TO role_resto_kasir  -> ORA-01917: user or role 'ROLE_RESTO_KASIR' does not exist
+DILEWATI: GRANT SELECT ON RESTAURANT_RESERVATION.menu_item        TO role_resto_kasir  -> ORA-01917: user or role 'ROLE_RESTO_KASIR' does not exist
+DILEWATI: GRANT SELECT, INSERT, UPDATE ON RESTAURANT_RESERVATION.reservation      TO role_resto_kasir  -> ORA-01917: user or role 'ROLE_RESTO_KASIR' does not exist
+DILEWATI: GRANT SELECT, INSERT, UPDATE ON RESTAURANT_RESERVATION.reservation_item TO role_resto_kasir  -> ORA-01917: user or role 'ROLE_RESTO_KASIR' does not exist
+DILEWATI: GRANT SELECT, INSERT         ON RESTAURANT_RESERVATION.payment           TO role_resto_kasir  -> ORA-01917: user or role 'ROLE_RESTO_KASIR' does not exist
+DILEWATI: GRANT EXECUTE ON RESTAURANT_RESERVATION.sp_make_reservation   TO role_resto_kasir  -> ORA-01917: user or role 'ROLE_RESTO_KASIR' does not exist
+DILEWATI: GRANT EXECUTE ON RESTAURANT_RESERVATION.sp_cancel_reservation TO role_resto_kasir  -> ORA-01917: user or role 'ROLE_RESTO_KASIR' does not exist
+DILEWATI: GRANT SELECT ON RESTAURANT_RESERVATION.v_reservation_detail TO role_resto_viewer  -> ORA-01917: user or role 'ROLE_RESTO_VIEWER' does not exist
+DILEWATI: GRANT SELECT ON RESTAURANT_RESERVATION.v_branch_revenue     TO role_resto_viewer  -> ORA-01917: user or role 'ROLE_RESTO_VIEWER' does not exist
+DILEWATI: GRANT SELECT ON RESTAURANT_RESERVATION.v_customer_basic     TO role_resto_viewer  -> ORA-01917: user or role 'ROLE_RESTO_VIEWER' does not exist
+
+
+PL/SQL procedure successfully completed.
+
+=== 3. Bukti hak akses yang terpasang ===
+
+0 rows selected. 
+
+=== 4. (Opsional) pengguna uji: password diminta saat dijalankan, tidak disimpan di berkas ===
+Tekan Enter untuk melewati. Jika diisi, user U_KASIR_UJI akan dibuat.
+Langkah user uji dilewati.
+
+
+PL/SQL procedure successfully completed.
+
+
+Table TEST_RESULT created.
+
+
+Procedure SP_TEST_LOG compiled
+
+
+PL/SQL procedure successfully completed.
+
+===================== HASIL PENGUJIAN =====================
+
+TC_ID      CATEGORY     DESCRIPTION                                                                    EXPECTED                 ACTUAL                                       STATUS  
+---------- ------------ ------------------------------------------------------------------------------ ------------------------ -------------------------------------------- --------
+TC-C01    CONSTRAINT  NOT NULL: nama pelanggan kosong ditolak                                      SQLCODE=-1400           SQLCODE=-1400 ORA-01400: cannot insert NULL PASS   
+                                                                                                                                into                                                
+                                                                                                                                ("RESTAURANT_RESERVATION"."CUSTOMER"."FULL_         
+                                                                                                                                NAME")                                              
+
+TC-C02    CONSTRAINT  UNIQUE: email pelanggan duplikat ditolak                                     SQLCODE=-1              SQLCODE=-1 ORA-00001: unique constraint    PASS   
+                                                                                                                                (RESTAURANT_RESERVATION.UQ_CUSTOMER_EMAIL)         
+                                                                                                                                violated on table                                   
+                                                                                                                                RESTAURANT_RESERVATION.CUSTOME                      
+
+TC-C03    CONSTRAINT  CHECK: loyalty_tier di luar daftar ditolak                                   SQLCODE=-2290           SQLCODE=-2290 ORA-02290: check constraint  PASS   
+                                                                                                                                (RESTAURANT_RESERVATION.CK_CUSTOMER_TIER)          
+                                                                                                                                violated                                            
+
+TC-C04    CONSTRAINT  CHECK: format email salah ditolak                                             SQLCODE=-2290           SQLCODE=-2290 ORA-02290: check constraint  PASS   
+                                                                                                                                (RESTAURANT_RESERVATION.CK_CUSTOMER_EMAIL)         
+                                                                                                                                violated                                            
+
+TC-C05    CONSTRAINT  CHECK: nomor telepon berisi huruf ditolak                                    SQLCODE=-2290           SQLCODE=-2290 ORA-02290: check constraint  PASS   
+                                                                                                                                (RESTAURANT_RESERVATION.CK_CUSTOMER_PHONE)         
+                                                                                                                                violated                                            
+
+TC-C06    CONSTRAINT  CHECK: harga menu <= 0 ditolak                                                SQLCODE=-2290           SQLCODE=-2290 ORA-02290: check constraint  PASS   
+                                                                                                                                (RESTAURANT_RESERVATION.CK_MENU_PRICE)             
+                                                                                                                                violated                                            
+
+TC-C07    CONSTRAINT  CHECK: party_size = 0 ditolak                                                 SQLCODE=-2290           SQLCODE=-2290 ORA-02290: check constraint  PASS   
+                                                                                                                                (RESTAURANT_RESERVATION.CK_RES_PARTY)               
+                                                                                                                                violated                                            
+
+TC-C08    CONSTRAINT  CHECK: nominal pembayaran negatif ditolak                                    SQLCODE=-2290           SQLCODE=-2290 ORA-02290: check constraint  PASS   
+                                                                                                                                (RESTAURANT_RESERVATION.CK_PAY_AMOUNT)             
+                                                                                                                                violated                                            
+
+TC-C09    CONSTRAINT  CHECK: status reservasi tidak dikenal ditolak                                SQLCODE=-2290           SQLCODE=-2290 ORA-02290: check constraint  PASS   
+                                                                                                                                (RESTAURANT_RESERVATION.CK_RES_STATUS)             
+                                                                                                                                violated                                            
+
+TC-D01    DML-DQL     Jumlah baris seed per tabel                                                   3|5|15|12|5|20|34|65|22 3|5|15|12|5|20|34|65|22                     PASS   
+                        (branch|slot|meja|pelanggan|kategori|menu|reservasi|item|bayar)                                                                                            
+
+TC-D02    DML-DQL     BQ1: reservasi cabang Kemang (JOIN 3 tabel)                                  14                       14                                           PASS   
+TC-D03    DML-DQL     BQ5: total pembayaran PAID seluruh cabang                                    5407000                 5407000                                     PASS   
+TC-D04    DML-DQL     BQ3 (HAVING): pelanggan dengan >= 3 reservasi                                6                        6                                            PASS   
+TC-D05    DML-DQL     BQ7 (anti-join): meja yang belum pernah dipesan                              3                        3                                            PASS   
+TC-D06    DML-DQL     BQ9 (subquery): pelanggan di atas rata-rata pembayaran                       3                        3                                            PASS   
+TC-D07    DML-DQL     Integritas: tidak ada item pre-order yatim (tanpa reservasi)                 0                        0                                            PASS   
+TC-D08    DML-DQL     Integritas: tidak ada reservasi yang melebihi kapasitas meja                 0                        0                                            PASS   
+TC-D09    DML-DQL     UPDATE satu pelanggan mempengaruhi tepat 1 baris                             1                        1                                            PASS   
+TC-D10    DML-DQL     DELETE item pre-order reservasi 1 menghapus semua barisnya                   4                        4                                            PASS   
+TC-DEP01  DEPLOYMENT  10 tabel inti terbentuk                                                       10                       10                                           PASS   
+TC-DEP02  DEPLOYMENT  4 VIEW terbentuk                                                              4                        4                                            PASS   
+TC-DEP03  DEPLOYMENT  4 trigger aktif (ENABLED)                                                     4                        4                                            PASS   
+TC-DEP04  DEPLOYMENT  4 prosedur + 2 fungsi terbentuk                                               6                        6                                            PASS   
+TC-DEP05  DEPLOYMENT  Tidak ada objek INVALID setelah deployment                                   0                        0                                            PASS   
+TC-DEP06  DEPLOYMENT  Unique index fungsional aturan double booking ada                            1                        1                                            PASS   
+TC-DEP07  DEPLOYMENT  Seed kanonik tidak berubah setelah seluruh uji (reservasi=34, payment=22,   34|22|0                 34|22|0                                     PASS   
+                        audit_log=0)                                                                                                                                                
+
+TC-G01    TRIGGER     Trigger: tamu 7 > kapasitas meja 1 (2) ditolak (ORA-20001)                   SQLCODE=-20001          SQLCODE=-20001 ORA-20001: Jumlah tamu 7    PASS   
+                                                                                                                                melebihi kapasitas meja (2)                         
+
+TC-G02    TRIGGER     Trigger: reservasi bertanggal lampau ditolak (ORA-20002)                     SQLCODE=-20002          SQLCODE=-20002 ORA-20002: Tanggal reservasi PASS   
+                                                                                                                                tidak boleh di masa lalu                            
+
+TC-G03    TRIGGER     Trigger: status akhir COMPLETED tidak boleh kembali PENDING (ORA-20003)      SQLCODE=-20003          SQLCODE=-20003 ORA-20003: Status COMPLETED PASS   
+                                                                                                                                adalah status akhir dan tidak dapat diubah         
+                                                                                                                                ke PENDING                                          
+
+TC-G04    TRIGGER     Trigger: meja tidak aktif tidak dapat dipesan (ORA-20004)                    SQLCODE=-20004          SQLCODE=-20004 ORA-20004: Meja tidak aktif PASS   
+TC-G05    TRIGGER     Trigger: menu tidak tersedia tidak dapat dipesan (ORA-20005)                 SQLCODE=-20005          SQLCODE=-20005 ORA-20005: Menu tidak        PASS   
+                                                                                                                                tersedia                                            
+
+TC-G06    TRIGGER     Trigger audit: perubahan status menambah tepat 1 baris audit_log             1                        1                                            PASS   
+TC-G07    TRIGGER     Trigger harga: unit_price dibekukan 28000 walau harga menu naik jadi 99000  28000                   28000                                       PASS   
+TC-P01    PLSQL       sp_make_reservation valid mengembalikan id reservasi (NOT NULL)              1                        1                                            PASS   
+TC-P02    PLSQL       sp_make_reservation duplikat ditolak (ORA-20010)                             SQLCODE=-20010          SQLCODE=-20010                              PASS   
+TC-P03    PLSQL       sp_make_reservation pelanggan tidak ada ditolak (ORA-20011)                  SQLCODE=-20011          SQLCODE=-20011                              PASS   
+TC-P04    PLSQL       sp_cancel_reservation pada reservasi COMPLETED ditolak (ORA-20012)           SQLCODE=-20012          SQLCODE=-20012                              PASS   
+TC-P05    PLSQL       sp_cancel_reservation: status CANCELLED dan deposit ber-status REFUNDED (1|1) 1|1                     1|1                                         PASS   
+TC-P06    PLSQL       fn_preorder_total(1) = 320000                                                 320000                  320000                                      PASS   
+TC-P07    PLSQL       fn_table_available: meja 4 kosong pada slot 4 enam bulan lagi = 1            1                        1                                            PASS   
+TC-P08    PLSQL       Cursor FOR UPDATE: sp_mark_no_show memproses semua reservasi lampau yang masih 2                        2                                            PASS   
+                        aktif                                                                                                                                                       
+
+TC-P09    PLSQL       Reservasi 20 (tanggal lampau) berubah menjadi NO_SHOW                        1                        1                                            PASS   
+TC-R01    RELASI      FK: reservasi dengan pelanggan tidak ada ditolak                             SQLCODE=-2291           SQLCODE=-2291 ORA-02291: integrity          PASS   
+                                                                                                                                constraint                                          
+                                                                                                                                (RESTAURANT_RESERVATION.FK_RES_CUSTOMER)           
+                                                                                                                                violated - parent key not found                     
+
+TC-R02    RELASI      FK: hapus pelanggan yang punya reservasi ditolak                             SQLCODE=-2292           SQLCODE=-2292 ORA-02292: integrity          PASS   
+                                                                                                                                constraint                                          
+                                                                                                                                (RESTAURANT_RESERVATION.FK_RES_CUSTOMER)           
+                                                                                                                                violated - child record found                       
+
+TC-R03    RELASI      FK: hapus cabang yang punya meja ditolak                                     SQLCODE=-2292           SQLCODE=-2292 ORA-02292: integrity          PASS   
+                                                                                                                                constraint                                          
+                                                                                                                                (RESTAURANT_RESERVATION.FK_TABLE_BRANCH)           
+                                                                                                                                violated - child record found                       
+
+TC-R04    RELASI      PK komposit: menu yang sama dua kali pada satu reservasi ditolak             SQLCODE=-1              SQLCODE=-1 ORA-00001: unique constraint    PASS   
+                                                                                                                                (RESTAURANT_RESERVATION.PK_RESERVATION_ITEM         
+                                                                                                                                ) violated on table                                 
+                                                                                                                                RESTAURANT_RESERVATION.RESER                        
+
+TC-R05    RELASI      Positif: reservasi pertama meja 4 slot 4 berhasil (1 baris)                  1                        1                                            PASS   
+TC-R06    RELASI      Aturan bisnis: double booking meja+slot+tanggal ditolak (unique index        SQLCODE=-1              SQLCODE=-1 ORA-00001: unique constraint    PASS   
+                        fungsional)                                                                                            (RESTAURANT_RESERVATION.UX_RES_ACTIVE_SLOT)         
+                                                                                                                                violated on table                                   
+                                                                                                                                RESTAURANT_RESERVATION.RESERV                       
+
+TC-R07    RELASI      Positif: slot yang dibatalkan dapat dipesan ulang (indeks parsial mengabaikan 1                        1                                            PASS   
+                        CANCELLED)                                                                                                                                                  
+
+TC-R08    RELASI      ON DELETE CASCADE: menghapus reservasi ikut menghapus item pre-order (sisa  0                        0                                            PASS   
+                        item = 0)                                                                                                                                                   
+
+TC-S01    KEAMANAN    Kasir hanya punya SELECT+INSERT pada PAYMENT                                 -                        Role belum ada / hak CREATE ROLE tidak     SKIPPED
+                                                                                                                                tersedia (lihat 08_security.sql)                    
+
+TC-S02    KEAMANAN    Kasir TIDAK punya DELETE pada tabel manapun                                  -                        Role belum ada / hak CREATE ROLE tidak     SKIPPED
+                                                                                                                                tersedia                                            
+
+TC-S03    KEAMANAN    Viewer tidak punya akses ke tabel dasar                                      -                        Role belum ada / hak CREATE ROLE tidak     SKIPPED
+                                                                                                                                tersedia                                            
+
+TC-T01    TRANSAKSI   ROLLBACK membatalkan INSERT (jumlah reservasi kembali 34)                    34                       34                                           PASS   
+TC-T02    TRANSAKSI   ROLLBACK TO SAVEPOINT hanya membatalkan INSERT kedua (tersisa 1 baris TC-T02*) 1                        1                                            PASS   
+TC-T03    TRANSAKSI   Atomisitas: status + pembayaran dibatalkan bersama (reservasi 20 tetap PENDING 1|22                    1|22                                        PASS   
+                        | payment tetap 22)                                                                                                                                         
+
+TC-T04    PEMULIHAN   Skenario pemulihan: DELETE seluruh payment lalu ROLLBACK memulihkan 22 baris 22                       22                                           PASS   
+TC-V01    VIEW        JOIN VIEW v_reservation_detail memuat seluruh 34 reservasi                   34                       34                                           PASS   
+TC-V02    VIEW        Aggregate VIEW v_branch_revenue: total = total PAID                          5407000                 5407000                                     PASS   
+TC-V03    VIEW        Positif: UPDATE lewat VIEW updatable (PENDING->CONFIRMED) 1 baris            1                        1                                            PASS   
+TC-V04    VIEW        WITH CHECK OPTION: ubah baris keluar dari filter VIEW ditolak                SQLCODE=-1402           SQLCODE=-1402 ORA-01402: view WITH CHECK   PASS   
+                                                                                                                                OPTION where-clause violation                       
+
+TC-V05    VIEW        WITH READ ONLY: UPDATE pada v_reservation_detail ditolak                     SQLCODE=-42399          SQLCODE=-42399 ORA-42399: cannot perform a PASS   
+                                                                                                                                DML operation on a read-only view                   
+
+TC-V06    VIEW        WITH READ ONLY: INSERT ke VIEW agregat ditolak                               SQLCODE=-42399          SQLCODE=-1779 ORA-01779: cannot modify a   FAIL   
+                                                                                                                                column which maps to a non key-preserved           
+                                                                                                                                table                                               
+
+TC-V07    VIEW        Positif: simple VIEW v_customer_basic dapat di-UPDATE (1 baris)              1                        1                                            PASS   
+TC-V08    VIEW        Privasi: v_customer_basic tidak memuat kolom EMAIL/PHONE                     0                        0                                            PASS   
+
+65 rows selected. 
+
+===================== RINGKASAN =====================
+
+STATUS       JUMLAH
+-------- ----------
+FAIL             1
+PASS            61
+SKIPPED          3
+
+3 rows selected. 
+
+
+CATEGORY         JUMLAH      LULUS
+------------ ---------- ----------
+CONSTRAINT           9          9
+DEPLOYMENT           7          7
+DML-DQL             10         10
+KEAMANAN             3          0
+PEMULIHAN            1          1
+PLSQL                9          9
+RELASI               8          8
+TRANSAKSI            3          3
+TRIGGER              7          7
+VIEW                 8          7
+
+10 rows selected. 
+

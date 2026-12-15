@@ -1,0 +1,91 @@
+digraph LOGIKAL {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.35, ranksep=0.7, pad=0.3, bgcolor="white", splines=true];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=9, color="#475569", arrowhead=crow, arrowtail=tee, dir=both, penwidth=1.2];
+
+  customer [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3a5f" COLSPAN="2"><FONT COLOR="white"><B>CUSTOMER</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>customer_id</B> NUMBER</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">full_name VARCHAR2(100)</TD></TR>
+    <TR><TD>UQ</TD><TD ALIGN="LEFT">email VARCHAR2(120)</TD></TR>
+    <TR><TD>UQ</TD><TD ALIGN="LEFT">phone VARCHAR2(20)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">loyalty_tier VARCHAR2(10)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">created_at DATE</TD></TR></TABLE>>];
+
+  branch [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3a5f" COLSPAN="2"><FONT COLOR="white"><B>BRANCH</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>branch_id</B> NUMBER</TD></TR>
+    <TR><TD>UQ</TD><TD ALIGN="LEFT">branch_name VARCHAR2(80)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">city, address, phone</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">open_time, close_time</TD></TR></TABLE>>];
+
+  dining_table [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3a5f" COLSPAN="2"><FONT COLOR="white"><B>DINING_TABLE</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>table_id</B> NUMBER</TD></TR>
+    <TR><TD>FK</TD><TD ALIGN="LEFT">branch_id NUMBER</TD></TR>
+    <TR><TD>UQ</TD><TD ALIGN="LEFT">(branch_id, table_no)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">capacity NUMBER(2)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">area, is_active</TD></TR></TABLE>>];
+
+  time_slot [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3a5f" COLSPAN="2"><FONT COLOR="white"><B>TIME_SLOT</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>slot_id</B> NUMBER(2)</TD></TR>
+    <TR><TD>UQ</TD><TD ALIGN="LEFT">slot_label VARCHAR2(30)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">start_time, end_time</TD></TR></TABLE>>];
+
+  reservation [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#b45309" COLSPAN="2"><FONT COLOR="white"><B>RESERVATION</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>reservation_id</B> NUMBER</TD></TR>
+    <TR><TD>FK</TD><TD ALIGN="LEFT">customer_id NUMBER</TD></TR>
+    <TR><TD>FK</TD><TD ALIGN="LEFT">table_id NUMBER</TD></TR>
+    <TR><TD>FK</TD><TD ALIGN="LEFT">slot_id NUMBER(2)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">reservation_date DATE</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">party_size NUMBER(2)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">status VARCHAR2(10)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">special_request, created_at</TD></TR>
+    <TR><TD>UQ*</TD><TD ALIGN="LEFT"><I>(table, slot, date) bila aktif</I></TD></TR></TABLE>>];
+
+  menu_category [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3a5f" COLSPAN="2"><FONT COLOR="white"><B>MENU_CATEGORY</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>category_id</B> NUMBER</TD></TR>
+    <TR><TD>UQ</TD><TD ALIGN="LEFT">category_name VARCHAR2(50)</TD></TR></TABLE>>];
+
+  menu_item [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3a5f" COLSPAN="2"><FONT COLOR="white"><B>MENU_ITEM</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>menu_id</B> NUMBER</TD></TR>
+    <TR><TD>FK</TD><TD ALIGN="LEFT">category_id NUMBER</TD></TR>
+    <TR><TD>UQ</TD><TD ALIGN="LEFT">item_name VARCHAR2(80)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">price NUMBER(10,2)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">is_available CHAR(1)</TD></TR></TABLE>>];
+
+  reservation_item [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#b45309" COLSPAN="2"><FONT COLOR="white"><B>RESERVATION_ITEM</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK,FK</B></TD><TD ALIGN="LEFT"><B>reservation_id</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK,FK</B></TD><TD ALIGN="LEFT"><B>menu_id</B></TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">quantity NUMBER(3)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">unit_price NUMBER(10,2)</TD></TR></TABLE>>];
+
+  payment [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#b45309" COLSPAN="2"><FONT COLOR="white"><B>PAYMENT</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>payment_id</B> NUMBER</TD></TR>
+    <TR><TD>FK</TD><TD ALIGN="LEFT">reservation_id NUMBER</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">amount NUMBER(12,2)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">payment_type, method</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">payment_status, paid_at</TD></TR></TABLE>>];
+
+  audit_log [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#64748b" COLSPAN="2"><FONT COLOR="white"><B>AUDIT_LOG</B> (tanpa FK)</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>log_id</B> NUMBER</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">table_name, action, record_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">old_value, new_value</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">changed_by, changed_at</TD></TR></TABLE>>];
+
+  customer      -> reservation      [label="1 : N"];
+  dining_table  -> reservation      [label="1 : N"];
+  time_slot     -> reservation      [label="1 : N"];
+  branch        -> dining_table     [label="1 : N"];
+  reservation   -> reservation_item [label="1 : N"];
+  menu_item     -> reservation_item [label="1 : N"];
+  menu_category -> menu_item        [label="1 : N"];
+  reservation   -> payment          [label="1 : N"];
+}
