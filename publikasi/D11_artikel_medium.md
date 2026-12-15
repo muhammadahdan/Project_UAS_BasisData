@@ -2,7 +2,7 @@
 
 *Proyek UAS INF209 Basis Data — Program Studi Informatika*
 **Tim:** Muhammad Ahdanierrofie Ikhsan (2025071008) dan Muhammad Lutfi Hidayat (2025071009)
-**Repositori:** [ISI URL GitHub publik, pastikan tidak ada password atau kredensial]
+**Repositori:** https://github.com/muhammadahdan/Project_UAS_BasisData
 
 ## Masalah
 Restoran keluarga fiktif **MejaKita** (3 cabang) mencatat reservasi lewat buku dan chat. Akibatnya dua kelompok dijanjikan meja yang sama, rombongan ditempatkan di meja yang terlalu kecil, deposit tidak terhubung ke reservasi, dan manajemen tidak punya data jam ramai atau tingkat no-show. Kami merancang basis data Oracle yang membuat kesalahan-kesalahan itu *tidak mungkin terjadi*. Seluruh data bersifat sintetis.
