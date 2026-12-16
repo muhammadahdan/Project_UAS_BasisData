@@ -87,6 +87,18 @@ Aturan kunci: unique index fungsional `ux_res_active_slot` menolak double bookin
 4. Hasil pengujian: `SELECT * FROM test_result ORDER BY tc_id;`
 5. Untuk mengulang dengan kondisi awal identik, jalankan ulang mulai dari `00_drop.sql`.
 
+## Mengambil Proyek dan Persiapan Demo
+
+```
+git clone https://github.com/muhammadahdan/Project_UAS_BasisData.git
+cd Project_UAS_BasisData/sql
+```
+
+`git clone` hanya mengambil berkas skrip dan dokumen; database Oracle harus dibangun ulang dengan menjalankan skrip pada skema kosong (lihat "Cara Menjalankan" di atas).
+
+- Bila demo dilakukan di komputer yang sudah memiliki skemanya, clone tidak diperlukan.
+- Bila demo di komputer lain, clone (atau unduh ZIP lewat **Code > Download ZIP**), lalu jalankan `00` sampai `09` pada skema kosong. Langkah `CREATE ROLE` di
+
 ## Ringkasan Hasil Pengujian
 
 Eksekusi di Oracle (skema `RESTAURANT_RESERVATION`): **65 test case, 61 PASS, 1 FAIL, 3 SKIPPED**. Rincian ada di `docs/D08_Test_Plan_dan_Evidence.pdf`.
