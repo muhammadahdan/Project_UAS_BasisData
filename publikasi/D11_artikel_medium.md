@@ -41,11 +41,13 @@ SELECT b.branch_name,
 ```
 Tiga `JOIN` menelusuri reservasi → meja → cabang. Hasilnya di Oracle sama dengan hitungan independen kami dari seed: Kemang 14 (6 selesai), Dago 11 (4), BSD 9 (3).
 
-![Hasil BQ1](d05_BQ01.png)
+<img width="1476" height="903" alt="d05_BQ01" src="https://github.com/user-attachments/assets/c92923ca-bf20-4dc9-b75d-a7a7822f7324" />
+
 
 Query kedua, slot waktu paling diminati (tanpa reservasi batal/no-show), menempatkan Makan Malam 2 di puncak dengan 16 reservasi:
 
-![Hasil BQ2](d05_BQ02.png)
+<img width="1127" height="497" alt="d05_BQ02" src="https://github.com/user-attachments/assets/0868f9f2-f518-48d5-a66c-d6e3fd9f51ce" />
+
  Query lain memakai `HAVING` (pelanggan setia), `NOT EXISTS` (meja kosong), anti-join (meja tak pernah dipesan), dan subquery di `HAVING` (pelanggan di atas rata-rata).
 
 ## VIEW
